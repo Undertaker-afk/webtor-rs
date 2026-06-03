@@ -34,7 +34,7 @@ impl OnionAddress {
             None => return Ok(None),
         };
 
-        if !host.rsplit('.').any(|part| part.eq_ignore_ascii_case("onion")) {
+        if !host.rsplit('.').next().map_or(false, |part| part.eq_ignore_ascii_case("onion")) {
             return Ok(None);
         }
 
@@ -259,6 +259,14 @@ mod tests {
         let url = Url::parse("https://example.com/path").unwrap();
         let result = OnionAddress::from_url(&url).unwrap();
         assert!(result.is_none());
+    }
+
+    #[test]
+    fn from_url_false_positive_subdomain_tld() {
+        // "something.onion.example.com" has "onion" in a subdomain but not as TLD
+        let url = Url::parse("http://something.onion.example.com").unwrap();
+        let result = OnionAddress::from_url(&url).unwrap();
+        assert!(result.is_none(), "should not treat subdomain 'onion' as .onion TLD");
     }
 
     #[test]
