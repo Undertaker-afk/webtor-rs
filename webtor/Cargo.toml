@@ -27,6 +27,8 @@ tor-cell = { workspace = true }
 tor-error = { workspace = true }
 tor-async-utils = { workspace = true }
 tor-memquota = { workspace = true }
+tor-hscrypto = { workspace = true }
+safelog = { workspace = true }
 wasm-bindgen-futures = { workspace = true }
 
 # Cryptography

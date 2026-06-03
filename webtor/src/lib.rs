@@ -12,6 +12,7 @@ pub mod error;
 pub mod http;
 pub mod isolation;
 pub mod kcp_stream;
+pub mod onion;
 pub mod relay;
 pub mod retry;
 pub mod smux;
